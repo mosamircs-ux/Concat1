@@ -61,3 +61,11 @@ desktop.ini
 
 # Audits are working notes for whoever runs them, not part of the source
 audit/
+
+# Locally built Play Store / release artifacts and signing keys
+/release-android/
+*.keystore
+*.jks
+
+# Upload keystore and its password file
+/keystore/

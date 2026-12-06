@@ -1,7 +1,7 @@
 # Google Play Store Listing & Data Safety Guide
 **App Name:** Video Editor  
 **Package ID:** `com.mosamircs.videoeditor`  
-**AdMob App ID:** `ca-app-pub-4969792934066333~9936075974`  
+**AdMob App ID:** `ca-app-pub-4969792934066333~6356913295`  
 
 ---
 

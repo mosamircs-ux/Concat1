@@ -4,13 +4,13 @@ plugins {
     id("com.android.application")
 }
 
-val appVersionName: String = (findProperty("versionName") as String?) ?: "0.2.11"
-val appVersionCode: Int = (findProperty("versionCode") as String?)?.toIntOrNull() ?: 2011
+val appVersionName: String = (findProperty("versionName") as String?) ?: "0.2.12"
+val appVersionCode: Int = (findProperty("versionCode") as String?)?.toIntOrNull() ?: 2012
 val targetAbi: String = (findProperty("abi") as String?) ?: "arm64-v8a"
 
 val admobAppId: String = System.getenv("ADMOB_APP_ID")?.takeIf { it.isNotBlank() }
     ?: (findProperty("ADMOB_APP_ID") as String?)
-    ?: "ca-app-pub-4969792934066333~9936075974"
+    ?: "ca-app-pub-4969792934066333~6356913295"
 
 val admobBannerId: String = System.getenv("ADMOB_BANNER_ID")?.takeIf { it.isNotBlank() }
     ?: (findProperty("ADMOB_BANNER_ID") as String?)
@@ -22,12 +22,12 @@ val admobInterstitialId: String = System.getenv("ADMOB_INTERSTITIAL_ID")?.takeIf
 
 android {
     namespace = "com.mosamircs.videoeditor"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.mosamircs.videoeditor"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersionName
 

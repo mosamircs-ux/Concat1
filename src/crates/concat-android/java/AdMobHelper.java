@@ -18,7 +18,7 @@ public class AdMobHelper {
     private static final String TAG = "videoeditor-admob";
 
     // Google AdMob App ID
-    public static final String ADMOB_APP_ID = "ca-app-pub-4969792934066333~9936075974";
+    public static final String ADMOB_APP_ID = "ca-app-pub-4969792934066333~6356913295";
 
     // Sample Test Ad Unit IDs (use these during testing to avoid policy violations)
     public static final String TEST_BANNER_ID = "ca-app-pub-3940256099942544/6300978111";
