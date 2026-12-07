@@ -622,7 +622,7 @@ impl SettingsPane {
                 match result {
                     Ok(Installed::InstallerRunning) => {
                         log::info!(
-                            "update: the installer for {version} is running · Concat closes for it"
+                            "update: the installer for {version} is running · Video Editor closes for it"
                         );
                         studio.notify(&tf("settings.installerOpened", &[&version]), false);
                         quit_for_switch("for an update", || {});
@@ -631,7 +631,7 @@ impl SettingsPane {
                         // The bundle on disk is already the new build; what
                         // is left is to start it, and that waits on the
                         // project being saved.
-                        log::info!("update: {version} is in place · Concat starts it");
+                        log::info!("update: {version} is in place · Video Editor starts it");
                         studio.notify(&tf("settings.versionInstalled", &[&version]), false);
                         quit_for_switch("for an update", move || {
                             if let Err(error) = updates::relaunch() {
@@ -1155,7 +1155,7 @@ const LOG_LEVEL_NAMES: [&str; 5] = ["Errors only", "Warnings", "Normal", "Debug"
 /// [`SourcePreference::ALL`]'s order, for the log's line.
 const DOWNLOAD_SOURCE_NAMES: [&str; 5] = [
     "Automatic",
-    "Concat's mirror",
+    "Video Editor's mirror",
     "hf-mirror.com",
     "Original source",
     "Custom URL",
