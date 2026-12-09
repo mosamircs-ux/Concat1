@@ -1659,7 +1659,7 @@ component WideHome inherits Rectangle {
             y: root.pad-top;
             width: root.content-w;
             height: Math.max(main.preferred-height,
-                root.aside ? side.y + side-body.preferred-height : 0px);
+                root.aside ? news.y + news.height : 0px);
 
             main := VerticalLayout {
                 x: 0;
@@ -1800,16 +1800,6 @@ component WideHome inherits Rectangle {
                         clicked => { root.link("news"); }
                     }
 
-                    SectionHead {
-                        height: 34px;
-                        text: I18n.t("start.learnAndCommunity");
-                    }
-
-                    LearnGrid {
-                        items: Learn.desk;
-                        link(name) => { root.link(name); }
-                    }
-
                 }
             }
 
@@ -1828,41 +1818,6 @@ component WideHome inherits Rectangle {
                 clicked => { root.link("news"); }
             }
 
-            side := Rectangle {
-                x: root.main-w + root.aside-gap;
-                y: news.y + news.height + 16px;
-                width: root.aside-w;
-                height: side-body.preferred-height;
-                visible: root.aside;
-                border-radius: 28px;
-                background: Theme.launch-panel;
-
-                side-body := VerticalLayout {
-                    padding: 8px;
-                    padding-top: 16px;
-                    spacing: 2px;
-
-                    HorizontalLayout {
-                        padding-left: 10px;
-                        Text {
-                            text: I18n.t("start.learnAndCommunity");
-                            color: Theme.fg;
-                            font-size: Theme.fs-xl;
-                            font-weight: Theme.weight-title;
-                        }
-                    }
-
-                    Rectangle { height: 8px; }
-
-                    for item in Learn.desk: LearnCard {
-                        height: 58px;
-                        flat: true;
-                        item: item;
-                        enabled: root.aside;
-                        clicked => { root.link(item.name); }
-                    }
-                }
-            }
         }
     }
 
@@ -2031,43 +1986,6 @@ component NarrowHome inherits Rectangle {
             }
 
             Rectangle { height: 32px; }
-
-            SectionHead {
-                height: 28px;
-                text: I18n.t("start.learnAndCommunity");
-            }
-
-            Rectangle { height: 10px; }
-
-            // One grouped list, as a phone's settings are: one surface,
-            // rows on it, hairlines between.
-            Rectangle {
-                border-radius: Theme.r-lg;
-                background: Theme.launch-panel;
-                border-width: 1px;
-                border-color: Theme.line;
-                height: list.preferred-height;
-
-                list := VerticalLayout {
-                    padding: 6px;
-
-                    for item[index] in (root.phone ? Learn.phone : Learn.desk): VerticalLayout {
-                        if index > 0: Rectangle {
-                            height: 1px;
-                            background: Theme.line;
-                        }
-
-                        LearnCard {
-                            height: 56px;
-                            flat: true;
-                            item: item;
-                            clicked => { root.link(item.name); }
-                        }
-                    }
-                }
-            }
-
-            Rectangle { height: 16px; }
 
             NewsCard {
                 height: 150px;

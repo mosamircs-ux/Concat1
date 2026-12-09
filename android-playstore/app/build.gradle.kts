@@ -4,8 +4,8 @@ plugins {
     id("com.android.application")
 }
 
-val appVersionName: String = (findProperty("versionName") as String?) ?: "0.2.13"
-val appVersionCode: Int = (findProperty("versionCode") as String?)?.toIntOrNull() ?: 2013
+val appVersionName: String = (findProperty("versionName") as String?) ?: "0.2.14"
+val appVersionCode: Int = (findProperty("versionCode") as String?)?.toIntOrNull() ?: 2014
 val targetAbi: String = (findProperty("abi") as String?) ?: "arm64-v8a"
 
 val admobAppId: String = System.getenv("ADMOB_APP_ID")?.takeIf { it.isNotBlank() }
